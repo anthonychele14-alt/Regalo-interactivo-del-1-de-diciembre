@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a0d">
+<title>Manalo's Biker | Feliz 1 de diciembre</title>
+<style>
+:root{--gold:#e7b84c;--gold2:#ffdc79;--ink:#080a0d;--cream:#fff4d6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080a0d url('assets/galaxy-bg.jpg') center center / cover fixed;color:#fff;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;text-align:center;background:linear-gradient(180deg,#05070bd9,#080a0df0),url('assets/galaxy-bg.jpg') center/cover}
+.hero:before,.celebration:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d8ad4b55 1px,transparent 1px);background-size:38px 38px;opacity:.3;pointer-events:none}
+.hero-logo{position:absolute;width:min(72vw,520px);opacity:.10;filter:grayscale(1);top:50%;left:50%;transform:translate(-50%,-50%);mix-blend-mode:screen}
+.hero-content{position:relative;z-index:2;padding:30px 18px;width:min(100%,850px)}
+.kicker{letter-spacing:.28em;color:var(--gold2);font:700 12px Arial,sans-serif}
+h1{font-size:clamp(2.4rem,8vw,5.6rem);line-height:.95;margin:16px 0;color:var(--cream);text-shadow:0 5px 25px #000}
+h1 span{display:block;color:var(--gold);font-size:.56em;letter-spacing:.12em;margin-top:14px}
+.intro{font:15px/1.6 Arial,sans-serif;color:#d7d9dc;max-width:550px;margin:18px auto 10px}
+.bike-button{border:0;background:transparent;color:white;cursor:pointer;display:inline-grid;justify-items:center;gap:8px;margin:20px auto 0;padding:10px;transition:.25s}
+.bike-button:hover{transform:scale(1.06)}
+.bike-art{width:min(94vw,620px);filter:drop-shadow(0 15px 14px #000);animation:ride 2.2s ease-in-out infinite;mix-blend-mode:screen}
+.tap{font:700 12px Arial,sans-serif;letter-spacing:.15em;color:var(--gold2);text-transform:uppercase}
+.hint{font:12px Arial,sans-serif;color:#aeb4bb;margin-top:4px}
+@keyframes ride{0%,100%{transform:translateX(-7px) rotate(-1deg)}50%{transform:translateX(7px) rotate(1deg)}}
+.gift-pop{position:absolute;inset:0;display:grid;place-items:center;background:#050609eF;z-index:5;opacity:0;visibility:hidden;transition:.6s}
+.gift-pop.show{opacity:1;visibility:visible}
+.gift-box{font-size:clamp(5rem,20vw,9rem);filter:drop-shadow(0 0 28px #e7b84c99);animation:pop .9s ease both}
+.gift-caption{color:var(--gold2);font:700 15px Arial,sans-serif;letter-spacing:.15em;margin-top:12px}
+@keyframes pop{0%{transform:scale(.1) rotate(-25deg)}70%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1)}}
+#journey{display:none}
+#journey.active{display:block}
+.road-intro{position:relative;text-align:center;padding:65px 18px 40px;background:linear-gradient(#080a0d,#111923)}
+.road-intro h2{font-size:clamp(2rem,6vw,3.8rem);color:var(--gold2);margin:0 0 12px}
+.road-intro p{font:15px/1.7 Arial,sans-serif;color:#d5d8dc;max-width:680px;margin:auto}
+.road{position:relative;overflow:hidden;padding:35px 0 65px;background:linear-gradient(90deg,#070910df,#111827d9,#070910df),url('assets/galaxy-bg.jpg') center/cover}
+.road:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:5px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,#e5bd62 0 32px,transparent 32px 62px);opacity:.45}.road:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 11%,#b5d7ff12 11.2%,transparent 11.5% 22%);animation:streak 1.8s linear infinite}@keyframes streak{from{transform:translateY(-20px)}to{transform:translateY(30px)}}
+.logo-watermark{position:absolute;width:min(90vw,650px);left:50%;top:50%;transform:translate(-50%,-50%);opacity:.055;filter:grayscale(1);pointer-events:none}
+.convoy{position:relative;z-index:1;max-width:1000px;margin:auto;display:flex;flex-direction:column;gap:24px;padding:0 14px}
+.tow-row{min-height:245px;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(35px);transition:opacity .9s,transform .9s}
+.tow-row.visible{opacity:1;transform:translateY(0)}
+.tow-row.left{flex-direction:row}
+.tow-row.right{flex-direction:row-reverse}
+.tow-bike{width:39%;max-width:390px;flex-shrink:0;position:relative;filter:drop-shadow(0 12px 13px #000);animation:bikeRide 2.1s ease-in-out infinite}.tow-bike:after{content:"";position:absolute;left:2%;right:8%;bottom:15%;height:13%;background:linear-gradient(90deg,transparent,#9bcaff55,transparent);filter:blur(12px);opacity:.7;animation:speedTrail .8s linear infinite}.tow-bike img{position:relative;z-index:1;display:block;width:100%;height:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 12px #b6d9ff55)}.tow-row.right .tow-bike img{transform:scaleX(-1)}.tow-row:nth-child(2) .tow-bike{animation-delay:-.55s}.tow-row:nth-child(3) .tow-bike{animation-delay:-1.05s}.tow-row:nth-child(4) .tow-bike{animation-delay:-1.55s}@keyframes bikeRide{0%,100%{transform:translateX(-13px) translateY(3px) rotate(-1.2deg)}50%{transform:translateX(17px) translateY(-5px) rotate(1.2deg)}}@keyframes speedTrail{0%{transform:translateX(18px);opacity:.15}50%{opacity:.8}100%{transform:translateX(-18px);opacity:.1}}
+.tow-rope{height:3px;flex:1;max-width:38px;background:repeating-linear-gradient(90deg,#c69a43 0 8px,transparent 8px 12px);position:relative}
+.tow-rope:after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left-color:#c69a43}
+.tow-row.right .tow-rope:after{right:auto;left:-2px;transform:rotate(180deg)}
+.phrase-stack{flex:1;display:grid;gap:9px;max-width:540px}.phrase{border:1px solid #b58b3d;background:linear-gradient(135deg,#111820ee,#07090dee);padding:12px 15px;box-shadow:0 8px 28px #0008;position:relative;animation:bannerFloat 3s ease-in-out infinite}.phrase:nth-child(2){animation-delay:-1s}.phrase:nth-child(3){animation-delay:-2s}@keyframes bannerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.phrase:before{content:"";position:absolute;inset:5px;border:1px solid #cda34b55;pointer-events:none}
+.phrase strong{display:block;color:var(--gold2);font-size:clamp(1rem,2.8vw,1.45rem);margin-bottom:7px}
+.phrase span{font:13px/1.55 Arial,sans-serif;color:#e1e4e7}
+.bike-svg{width:100%;height:auto}
+.final{position:relative;overflow:hidden;padding:75px 18px 55px;text-align:center;background:linear-gradient(180deg,#080a0de8,#111827e8 45%,#080a0df5),url('assets/galaxy-bg.jpg') center/cover}
+.final-logo{width:min(54vw,270px);position:relative;z-index:1;filter:drop-shadow(0 0 22px #d4a84955)}
+.corner-logos{position:absolute;inset:12px;display:flex;justify-content:space-between;pointer-events:none}
+.corner-logos img{width:clamp(55px,12vw,110px);height:max-content;opacity:.25;filter:grayscale(1)}
+.final h2{position:relative;z-index:1;font-size:clamp(2rem,6vw,4rem);color:var(--gold2);margin:22px auto 12px;max-width:900px}
+.final p{position:relative;z-index:1;max-width:780px;margin:14px auto;color:#e6e8eb;font:15px/1.85 Arial,sans-serif}
+.final .slogan{color:var(--gold2);font-weight:bold;font-size:18px}
+.signature{position:relative;z-index:1;margin-top:30px;color:#fff;font:700 15px/1.8 Arial,sans-serif;letter-spacing:.06em}
+.signature b{color:var(--gold2)}
+footer{text-align:center;padding:18px;color:#8c929a;background:#050608;font:11px Arial,sans-serif;letter-spacing:.12em}
+.spark{position:absolute;color:#e9c56d;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+
+.music-toggle{position:fixed;right:16px;bottom:16px;z-index:20;border:1px solid #d5a746;background:#080b10eF;color:#ffe19a;border-radius:999px;padding:11px 15px;font:700 12px Arial,sans-serif;letter-spacing:.04em;box-shadow:0 5px 22px #0009;cursor:pointer;display:none}
+.music-toggle.show{display:block}.music-toggle:hover{background:#30230d}
+@media(max-width:600px){.tow-row,.tow-row.right{gap:3px;min-height:225px}.tow-bike{width:34%}.tow-rope{max-width:13px}.phrase{padding:9px 9px}.phrase strong{font-size:12px}.phrase span{font-size:10px;line-height:1.35}.phrase-stack{gap:6px}.road:before{opacity:.18}.final p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="hero" id="inicio">
+  <img class="hero-logo" src="assets/manalos-logo.png" alt="">
+  <span class="spark" style="top:15%;left:12%">✦</span><span class="spark" style="top:24%;right:15%">✧</span><span class="spark" style="bottom:18%;left:20%">✦</span>
+  <div class="hero-content">
+    <div class="kicker">MANALO'S BIKER PRESENTA</div>
+    <h1>UN REGALO<br><span>PARA LA FAMILIA BIKER</span></h1>
+    <p class="intro">Acelera, hermano. Este detalle está hecho con el corazón para quienes sienten la libertad en cada kilómetro y llevan esta pasión en el alma.</p>
+    <button class="bike-button" id="openGift" aria-label="Presiona la moto para abrir el regalo">
+      <img class="bike-art" src="assets/sportbike-rider.png" alt="Biker conduciendo una moto deportiva realista">
+      <span class="tap">🏍️ PRESIONA LA MOTO PARA ABRIR TU REGALO</span>
+      <span class="hint">Un toque y comienza la rodada...</span>
+    </button>
+  </div>
+  <div class="gift-pop" id="giftPop"><div><div class="gift-box">🎁</div><div class="gift-caption">¡EL REGALO ES PARA TI, FAMILIA BIKER!</div></div></div>
+</section>
+
+<main id="journey">
+  <section class="road-intro">
+    <div class="kicker">UNA PASIÓN QUE NOS UNE</div>
+    <h2>¡QUE RUGAN LOS MOTORES!</h2>
+    <p>Cuatro motos deportivas recorren esta galaxia llevando frases para cada hermano y hermana Biker: libertad, amistad, respeto, pasión y una familia que siempre rueda unida.</p>
+  </section>
+  <section class="road">
+    <img class="logo-watermark" src="assets/manalos-logo.png" alt="">
+    <div class="convoy">
+      <div class="tow-row left">
+        <div class="tow-bike"><img src="assets/sportbike-rider.png" alt="Biker conduciendo una moto deportiva en movimiento"></div><div class="tow-rope"></div>
+        <div class="phrase-stack">
+          <div class="phrase"><strong>🏁 LA LIBERTAD SE SIENTE</strong><span>No se explica con palabras; se siente en el viento, en el rugir del motor y en cada kilómetro recorrido.</span></div>
+          <div class="phrase"><strong>🔥 EL MOTOR LATE EN EL PECHO</strong><span>Hay pasiones que no se cuentan: se viven, se sienten y se escuchan en cada acelerada.</span></div>
+          <div class="phrase"><strong>🌌 EL CAMINO NOS HACE LIBRES</strong><span>El destino importa, pero la magia está en cada curva, paisaje y momento vivido.</span></div>
+        </div>
+      </div>
+      <div class="tow-row right">
+        <div class="tow-bike"><img src="assets/sportbike-rider.png" alt="Biker rodando sobre una moto deportiva"></div><div class="tow-rope"></div>
+        <div class="phrase-stack">
+          <div class="phrase"><strong>🤝 MÁS QUE COMPAÑEROS, FAMILIA</strong><span>En la ruta nacen amistades sinceras y recuerdos que se quedan para toda la vida.</span></div>
+          <div class="phrase"><strong>🏴‍☠️ EL RESPETO SIEMPRE VA PRIMERO</strong><span>Respetar, cuidar y apoyar al compañero también es ser Biker.</span></div>
+          <div class="phrase"><strong>💛 UNA PASIÓN SIN FRONTERAS</strong><span>No importa el modelo ni la cilindrada: nos une el mismo sentimiento por las dos ruedas.</span></div>
+        </div>
+      </div>
+      <div class="tow-row left">
+        <div class="tow-bike"><img src="assets/sportbike-rider.png" alt="Motociclista deportivo avanzando por la ruta"></div><div class="tow-rope"></div>
+        <div class="phrase-stack">
+          <div class="phrase"><strong>🛣️ CADA RUTA TIENE UNA HISTORIA</strong><span>Que nunca falten destinos por descubrir, amigos con quien compartir y razones para salir.</span></div>
+          <div class="phrase"><strong>🤘 RODAMOS POR LOS RECUERDOS</strong><span>Las mejores historias empiezan con un casco, una moto y amigos diciendo: ¿a dónde vamos?</span></div>
+          <div class="phrase"><strong>✨ QUE NUNCA SE APAGUE LA PASIÓN</strong><span>Que cambien las rutas y pasen los años, pero que jamás se apague el amor por rodar.</span></div>
+        </div>
+      </div>
+      <div class="tow-row right">
+        <div class="tow-bike"><img src="assets/sportbike-rider.png" alt="Biker regresando de una rodada"></div><div class="tow-rope"></div>
+        <div class="phrase-stack">
+          <div class="phrase"><strong>❤️ RODAR Y REGRESAR</strong><span>La mejor rodada no es la que llega primero, sino aquella en la que todos regresamos bien a casa.</span></div>
+          <div class="phrase"><strong>🙏 QUE DIOS GUÍE CADA RUTA</strong><span>Que nos proteja en cada kilómetro y nos permita volver a abrazar a quienes nos esperan.</span></div>
+          <div class="phrase"><strong>🏍️ SOMOS BIKER, SOMOS FAMILIA</strong><span>La hermandad se demuestra con lealtad, respeto, apoyo y buenos momentos compartidos.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="final celebration">
+    <div class="corner-logos"><img src="assets/manalos-logo.png" alt=""><img src="assets/manalos-logo.png" alt=""></div>
+    <img class="final-logo" src="assets/manalos-logo.png" alt="Manalo's Biker">
+    <div class="kicker">01 DE DICIEMBRE</div>
+    <h2>🏍️🔥 ¡FELIZ 1 DE DICIEMBRE, FAMILIA BIKER! 🔥🏍️</h2>
+    <p>De parte de <b>MANALO'S BIKER</b>, enviamos un fuerte saludo y nuestras felicitaciones a todos los hermanos y hermanas Biker. Que este nuevo mes venga lleno de buenas rutas, grandes experiencias, hermandad y, sobre todo, muchas bendiciones.</p>
+    <p>Que nunca falten los motivos para rodar, las ganas de compartir y la responsabilidad de regresar siempre a casa. Que cada viaje nos regale una historia, cada parada una sonrisa y cada compañero una razón más para sentirnos parte de esta gran familia.</p><p>Porque ser Biker es mucho más que conducir: es sentir la libertad, respetar el camino, tender la mano al compañero y llevar la hermandad en el corazón. Que Dios bendiga cada salida y cada regreso.</p>
+    <p class="slogan">¡Buenas rutas, tanque lleno y excelentes vibras para todos! 🤘</p>
+    <p><b>MANALO'S BIKER</b> – Una familia, una pasión. 🏍️</p>
+    <div class="signature">Con aprecio y respeto,<br><b>Att.: SGT. ARM. THONY_Biker</b></div>
+  </section>
+  <footer>MANALO'S BIKER · UNA FAMILIA, UNA PASIÓN · RODAMOS CON EL CORAZÓN</footer>
+</main>
+<script>
+const btn=document.getElementById('openGift'), pop=document.getElementById('giftPop'), journey=document.getElementById('journey');
+btn.addEventListener('click',()=>{
+  if(btn.disabled)return; btn.disabled=true; pop.classList.add('show');
+  const music = document.getElementById('backgroundMusic');
+  const musicControl = document.getElementById('musicToggle');
+  musicControl.classList.add('show');
+  music.play().then(()=>{ musicControl.textContent='♫ Música: Pausar'; }).catch(()=>{ musicControl.textContent='♫ Toca para reproducir'; });
+  setTimeout(()=>{pop.classList.remove('show');journey.classList.add('active');journey.scrollIntoView({behavior:'smooth'});reveal();},1450);
+});
+function reveal(){
+ const rows=[...document.querySelectorAll('.tow-row')];
+ const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.18});
+ rows.forEach(r=>obs.observe(r));
+}
+</script>
+<audio id="backgroundMusic" src="assets/see-you-again.mp3" preload="auto" loop></audio>
+<button class="music-toggle" id="musicToggle" type="button" aria-label="Pausar o reanudar música">♫ Música: Pausar</button>
+<script>
+const backgroundMusic = document.getElementById('backgroundMusic');
+const musicToggle = document.getElementById('musicToggle');
+backgroundMusic.volume = 0.65;
+function updateMusicButton(){ musicToggle.textContent = backgroundMusic.paused ? '♫ Música: Reproducir' : '♫ Música: Pausar'; }
+musicToggle.addEventListener('click', async () => {
+  if (backgroundMusic.paused) {
+    try { await backgroundMusic.play(); } catch (e) { /* El navegador puede bloquear la reproducción. */ }
+  } else { backgroundMusic.pause(); }
+  updateMusicButton();
+});
+backgroundMusic.addEventListener('play', updateMusicButton);
+backgroundMusic.addEventListener('pause', updateMusicButton);
+</script>
+</body>
+</html>
